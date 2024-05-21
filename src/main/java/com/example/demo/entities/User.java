@@ -40,7 +40,11 @@ public class User implements java.io.Serializable,UserDetails {
 	    private String lastname;
 	    private String email;
 	    private String password;
-	    private String address;
+	    private String gender;
+	    @Lob
+	    @Column(columnDefinition = "BLOB")
+	    private byte[] photo;
+
 
 	    @Enumerated(EnumType.STRING)
 	    private StatusUser statusUser = StatusUser.ACTIVE;

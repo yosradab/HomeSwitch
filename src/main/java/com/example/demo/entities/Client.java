@@ -42,6 +42,12 @@ public class Client  implements java.io.Serializable{
 	    private String Lastname;
 	    private String email;
 	    private String CIN;
+	    private boolean hasPaid;
+
+	    @Lob
+	    @Column(columnDefinition = "BLOB")
+	    private byte[] photo;
+
 	    
 	    @JsonFormat(pattern = "yyyy-mm-dd")
 

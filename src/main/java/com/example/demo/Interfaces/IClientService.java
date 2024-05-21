@@ -12,4 +12,8 @@ public interface IClientService {
 
 	List<Client> getAllClients();
 
+	Client updatePaymentStatus(Long id, boolean hasPaid);
+
+	Client getClientById(Long id);
+
 }

@@ -90,9 +90,10 @@ public class AuthenticationService {
         );
         var user = repository.findByEmail(request.getEmail());
         var jwtToken = jwtService.generateToken(user.get());
-        System.out.print("Connected Successfully !!!  Welcome To TYM");
+        System.out.print("Connected Successfully !!!  Welcome To H-S");
         return AuthenticationResponse.builder()
                 .token(jwtToken)
+                .user(user.get())
                 .build();
     }
 //    public AuthenticationResponse authenticate(AuthenticationRequest request) {

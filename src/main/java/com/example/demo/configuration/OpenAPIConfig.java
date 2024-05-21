@@ -18,12 +18,12 @@ public class OpenAPIConfig {
                 .info(infoAPI());
     }
     public Info infoAPI() {
-        return new Info().title("Train Your Mind")
-                .description("TYM")
+        return new Info().title("HomeSWitch")
+                .description("H-S")
                 .contact(contactAPI());
     }
     public Contact contactAPI() {
-        Contact contact = new Contact().name("TRAIN YOUR MIND")
+        Contact contact = new Contact().name("HomeSwitch")
                 .email("yosra.dab@esprit.tn")
                 .url("https://www.linkedin.com/in/**********/");
         return contact;

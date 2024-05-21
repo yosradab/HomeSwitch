@@ -216,7 +216,7 @@ private void clearCode (){code=0;System.out.println("cleared");}
         if (scheduledFuture!=null)
         {scheduledFuture.cancel(true);}
         scheduledFuture = executorService.schedule(() -> clearCode(), 1, TimeUnit.MINUTES);
-        emailService.sendSimpleEmail(email, "Cocomarket Verification Code", String.valueOf(code));
+        emailService.sendSimpleEmail(email, "HomeSwitch Verification Code", String.valueOf(code));
         System.out.println(code);
         return true;
     }

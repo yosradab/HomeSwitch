@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -32,6 +33,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.demo.Interfaces.IUserService;
 import com.example.demo.Repositories.UserRepository;
 import com.example.demo.authentication.AuthenticationRequest;
+import com.example.demo.entities.Client;
 import com.example.demo.entities.User;
 import com.example.demo.utils.PagingHeaders;
 import com.example.demo.utils.PagingResponse;
@@ -163,24 +165,11 @@ public ResponseEntity<User> getUserById(@PathVariable("id") Integer id) {
     }
 
     ////////////////QR Code/////////////////
-    @GetMapping("/qrcode")
-    public ResponseEntity<byte[]> generateQrCode(@RequestParam("data") String data,
-                                                 @RequestParam(value = "format", defaultValue = "png") String format)
-            throws Exception {
-        ByteArrayOutputStream stream = new ByteArrayOutputStream();
-        int width = 300;
-        int height = 300;
-        BitMatrix matrix = new MultiFormatWriter().encode(data, BarcodeFormat.QR_CODE, width, height);
-        MatrixToImageWriter.writeToStream(matrix, format, stream);
-        byte[] imageBytes = stream.toByteArray();
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.IMAGE_PNG);
-        headers.setContentLength(imageBytes.length);
-        return new ResponseEntity<>(imageBytes, headers, HttpStatus.OK);
-    }
+   
     @GetMapping("/email/{email}")
     public User getUserByEmail(@PathVariable String email) {
         return userRepository.findByEmail(email).get();
     }
+   
 
 }

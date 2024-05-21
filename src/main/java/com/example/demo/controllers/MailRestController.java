@@ -18,7 +18,7 @@ public class MailRestController {
     @Autowired
     private EmailServiceImpl emailService;
 
-   @PostMapping("/send-from-TYM")
+   @PostMapping("/send-from-HS")
     public void sendMail(@RequestParam("to") String to,
                          @RequestParam("subject") String subject, @RequestParam("body") String body) {
        System.out.println("mail en cours");

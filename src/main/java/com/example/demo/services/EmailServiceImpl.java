@@ -29,7 +29,7 @@ props.put("mail.smtp.starttls.enable", "true");
 // Créer une instance de javax.mail.Session
 Session session = Session.getInstance(props, new javax.mail.Authenticator() {
 protected PasswordAuthentication getPasswordAuthentication() {
-return new PasswordAuthentication("ayetallah.yosra@gmail.com", "203JFT4123");
+return new PasswordAuthentication("ayetallah.yosra@gmail.com", "nbgn fjjd tdkj geuq");
 }
 });
 
@@ -63,7 +63,7 @@ properties.setProperty("mail.imap.ssl.enable", "true");
 try {
 Session session = Session.getDefaultInstance(properties, null);
 Store store = session.getStore();
-store.connect("imap.gmail.com", "ayetallah.yosra@gmail.com", "203JFT4123");
+store.connect("imap.gmail.com", "ayetallah.yosra@gmail.com", "nbgn fjjd tdkj geuq");
 Folder inbox = store.getFolder("INBOX");
 inbox.open(Folder.READ_ONLY);
 
