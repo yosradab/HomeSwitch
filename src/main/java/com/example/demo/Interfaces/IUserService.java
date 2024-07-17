@@ -6,6 +6,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpHeaders;
 
+import com.example.demo.entities.Client;
 import com.example.demo.entities.User;
 import com.example.demo.utils.PagingResponse;
 
@@ -25,5 +26,14 @@ public interface IUserService {
     public void updatePassword(Integer userId, String newPassword);
 
 	PagingResponse get3(Specification<User> spec, HttpHeaders headers, Sort sort);
+
+	User attachUser(User user);
+
+
+
+
+
+
+
 
 }

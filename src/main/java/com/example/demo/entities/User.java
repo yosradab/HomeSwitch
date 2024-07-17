@@ -5,11 +5,8 @@ package com.example.demo.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 
-
-
 import javax.persistence.*;
 import lombok.*;
-
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -32,6 +29,10 @@ import java.util.Set;
 
 public class User implements java.io.Serializable,UserDetails {
 		
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
 		@Id
 		    @GeneratedValue(strategy = GenerationType.IDENTITY)
 	
@@ -40,22 +41,19 @@ public class User implements java.io.Serializable,UserDetails {
 	    private String lastname;
 	    private String email;
 	    private String password;
-	    private String gender;
-	    @Lob
-	    @Column(columnDefinition = "BLOB")
-	    private byte[] photo;
-
-
+	  
 	    @Enumerated(EnumType.STRING)
 	    private StatusUser statusUser = StatusUser.ACTIVE;
 	    @Enumerated(EnumType.STRING)
 	    private RoleType role;
 	    @Lob
 	    @Column(columnDefinition = "BLOB")
-	    private byte[] logo;
+	    private byte[] pic;
 	    private Integer fidelity;
 	    private boolean isSubscribed;
-
+	    @Lob
+	    @Column(columnDefinition = "BLOB")
+	    private byte[] Photos;
 	    @ManyToMany(cascade = CascadeType.ALL)
 	    @JsonIgnore
 	    @ToString.Exclude
@@ -64,7 +62,9 @@ public class User implements java.io.Serializable,UserDetails {
 	    @JsonIgnore
 	    @ToString.Exclude
 	    private Set<Admin> admins;
-	  
+	
+	    private String description;
+	    
 	   
 	    //SPRING SECURITY//
 	    @Override
@@ -94,5 +94,5 @@ public class User implements java.io.Serializable,UserDetails {
 	    @JsonIgnore
 	    @Override
 	    public boolean isEnabled() {return true;}
-	    
+	   
 	}

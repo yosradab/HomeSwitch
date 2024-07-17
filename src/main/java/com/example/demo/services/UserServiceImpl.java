@@ -1,6 +1,7 @@
 package com.example.demo.services;
 
 import com.example.demo.Interfaces.IUserService;
+
 import com.example.demo.entities.RoleType;
 import com.example.demo.entities.User;
 import com.example.demo.Repositories.UserRepository;
@@ -19,6 +20,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import javax.transaction.Transactional;
+
+
 
 
 @Service
@@ -34,6 +38,12 @@ public class UserServiceImpl implements IUserService {
     @Override
     public User retrieveUser(Integer id) {
         return ur.findById(id).orElse(null);
+    }
+   
+    @Override
+    @Transactional
+    public User attachUser(User user) {
+        return ur.findById(user.getId()).orElse(user);
     }
     @Override
     public User updateUser(User user) {
@@ -121,8 +131,5 @@ public class UserServiceImpl implements IUserService {
     }
 
 
-
-
-
-
+ 
 }

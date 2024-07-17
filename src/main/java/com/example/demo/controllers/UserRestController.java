@@ -3,9 +3,13 @@ package com.example.demo.controllers;
 import java.io.ByteArrayOutputStream
 
 
+
 ;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +19,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -42,6 +47,7 @@ import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -83,15 +89,12 @@ public class UserRestController {
 //    }
 @GetMapping("/getUser/{id}")
 public ResponseEntity<User> getUserById(@PathVariable("id") Integer id) {
-    // Récupérer l'utilisateur à partir de son ID
     Optional<User> userOptional = userRepository.findById(id);
 
-    // Vérifier si l'utilisateur existe
     if (!userOptional.isPresent()) {
         return ResponseEntity.notFound().build();
     }
 
-    // Renvoyer l'utilisateur avec le statut 200 OK
     User user = userOptional.get();
     return ResponseEntity.ok(user);
 }
@@ -138,38 +141,35 @@ public ResponseEntity<User> getUserById(@PathVariable("id") Integer id) {
     }
 
     /////////////Image Upload/////////////
-    @PostMapping(value = "/uploadLogo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> uploadLogo(@RequestParam("file") MultipartFile file, AuthenticationRequest authentication) {
-        User user = userRepository.findByEmail(authentication.getEmail()).get();
-
+    @PostMapping("/uploadPhoto")
+    public ResponseEntity<String> uploadPhoto(@RequestParam("file") MultipartFile file, @RequestParam("email") String email) {
         try {
-            user.setLogo(file.getBytes());
+            User user = userRepository.findByEmail(email).orElseThrow(() -> new NoSuchElementException("No user found with email: " + email));
+            user.setPic(file.getBytes());
             userRepository.save(user);
-            return ResponseEntity.ok("cv uploaded successfully!");
-        } catch (IOException e) {
+            return ResponseEntity.ok("File uploaded successfully");
+        } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to upload cv");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("File upload failed: " + e.getMessage());
         }
     }
 
-    @GetMapping("/{email}/logo")
-    public ResponseEntity<byte[]> getUserLogo(@PathVariable String email) {
+    @GetMapping("/get/{email}/pic")
+    public ResponseEntity<byte[]> getUserPic(@PathVariable String email) {
         User user = userRepository.findByEmail(email).orElse(null);
-        if (user == null || user.getLogo() == null) {
+        if (user == null || user.getPic() == null) {
             return ResponseEntity.notFound().build();
         }
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.IMAGE_JPEG);
-        headers.setContentLength(user.getLogo().length);
-        return new ResponseEntity<>(user.getLogo(), headers, HttpStatus.OK);
+        headers.setContentLength(user.getPic().length);
+        return new ResponseEntity<>(user.getPic(), headers, HttpStatus.OK);
     }
-
-    ////////////////QR Code/////////////////
-   
+  
     @GetMapping("/email/{email}")
     public User getUserByEmail(@PathVariable String email) {
         return userRepository.findByEmail(email).get();
     }
-   
-
+    
 }
+

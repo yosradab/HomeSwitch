@@ -45,7 +45,7 @@ import lombok.extern.slf4j.Slf4j;
 public class AuthenticationController  {
     private final AuthenticationService service;
     private ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
-    private static final String SECRET_KEY = "70337336763979244226452948404D635166546A576E5A7234743777217A2543";
+    private static final String SECRET_KEY ="70337336763979244226452948404D635166546A576E5A7234743777217A2543";
     @Autowired
     private ForgotPasswordService pwdservice;
     @Autowired

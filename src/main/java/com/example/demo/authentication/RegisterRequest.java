@@ -23,4 +23,6 @@ public class RegisterRequest {
     private String address;
     private String photo;
     private String cin;
+	public String description;
+	
 }

@@ -1,11 +1,10 @@
 package com.example.demo.services;
 
 
+import com.example.demo.entities.PaymentIntentDto;
 import com.stripe.Stripe;
 import com.stripe.exception.StripeException;
 import com.stripe.model.PaymentIntent;
-
-import http.PaymentIntentDto;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -30,6 +29,7 @@ public class PaymentService {
         params.put("currency", paymentIntentDto.getCurrency());
         params.put("description", paymentIntentDto.getDescription());
         params.put("payment_method_types", paymentMethodTypes);
+        
         return PaymentIntent.create(params);
     }
 

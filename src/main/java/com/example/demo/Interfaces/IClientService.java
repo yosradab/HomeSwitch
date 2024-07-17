@@ -1,6 +1,7 @@
 package com.example.demo.Interfaces;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.example.demo.entities.Client;
 
@@ -16,4 +17,11 @@ public interface IClientService {
 
 	Client getClientById(Long id);
 
-}
+
+
+
+
+
+
+
+	}

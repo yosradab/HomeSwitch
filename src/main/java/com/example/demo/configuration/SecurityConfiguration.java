@@ -12,6 +12,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import io.swagger.v3.oas.models.PathItem.HttpMethod;
+
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import java.util.Arrays;
 
@@ -29,7 +32,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                 .antMatchers("/swagger-ui/**",
                         "/javainuse-openapi/**",
                         "/authentication/**","/authentication/logout",
-                        "/ban-user/**","/mailbox/**","/mail/**","/newsletter/**","/user/**","/**"
+                        "/ban-user/**","/mailbox/**","/mail/**","/newsletter/**","/user/**","/**","/clients/**"
                         ).permitAll()
                 .anyRequest().authenticated()
                 .and()
@@ -66,6 +69,6 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
+ 
 
 }

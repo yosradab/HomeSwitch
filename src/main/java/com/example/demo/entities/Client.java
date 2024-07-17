@@ -1,9 +1,9 @@
 package com.example.demo.entities;
 
 import java.util.Date;
+
 import java.util.List;
-
-
+import java.util.Optional;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -43,20 +43,48 @@ public class Client  implements java.io.Serializable{
 	    private String email;
 	    private String CIN;
 	    private boolean hasPaid;
+	    private String message;
+	   
+	    @JsonProperty("available")
+		private Boolean available; 
+		@JsonFormat(pattern = "yyyy-mm-dd")
 
-	    @Lob
-	    @Column(columnDefinition = "BLOB")
-	    private byte[] photo;
+	    private Date RdvDemand;
+		@JsonFormat(pattern = "yyyy-mm-dd")
+	    private Date rdv;
+		 
+		 
+
+
+		  
+		  // Start date and time of the booking
+		 @Temporal(TemporalType.TIMESTAMP)
+		 @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+	    private Date start;
+		 @Temporal(TemporalType.TIMESTAMP)
+		    private Date dateTime;
+		  //End date and time of the booking
+		 @Temporal(TemporalType.TIMESTAMP)
+		 @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+		 private Date end;
 
 	    
-	    @JsonFormat(pattern = "yyyy-mm-dd")
-
-	    private Date date_dispo;
+		  @ManyToOne
+		    @JoinColumn(name = "Booking_id") 
+		    private Booking booking;
 
 	    @ManyToMany(mappedBy = "clients")
 	    @JsonIgnore
 	    @ToString.Exclude
 	    private List<User> users;
-
+	    
+	    @OneToMany
+	    private List<PaymentIntentDto> paymentIntentDto;
+		public void setIdClient(Long id) {
+			// TODO Auto-generated method stub
+			
+		}
+		
+		
 
 }
