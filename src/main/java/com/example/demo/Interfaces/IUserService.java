@@ -27,7 +27,6 @@ public interface IUserService {
 
 	PagingResponse get3(Specification<User> spec, HttpHeaders headers, Sort sort);
 
-	User attachUser(User user);
 
 
 

@@ -5,8 +5,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import javax.persistence.*;
@@ -26,9 +29,8 @@ import lombok.ToString;
 @AllArgsConstructor
 @ToString
 @Builder
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Client  implements java.io.Serializable{
-	
 	
 	/**
 	 * 
@@ -51,12 +53,7 @@ public class Client  implements java.io.Serializable{
 
 	    private Date RdvDemand;
 		@JsonFormat(pattern = "yyyy-mm-dd")
-	    private Date rdv;
-		 
-		 
-
-
-		  
+	    private Date rdv;		  
 		  // Start date and time of the booking
 		 @Temporal(TemporalType.TIMESTAMP)
 		 @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
@@ -71,6 +68,9 @@ public class Client  implements java.io.Serializable{
 	    
 		  @ManyToOne
 		    @JoinColumn(name = "Booking_id") 
+		  @JsonBackReference
+		  @JsonIgnore
+		    @ToString.Exclude
 		    private Booking booking;
 
 	    @ManyToMany(mappedBy = "clients")

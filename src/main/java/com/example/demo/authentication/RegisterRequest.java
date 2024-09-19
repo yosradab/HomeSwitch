@@ -2,6 +2,7 @@ package com.example.demo.authentication;
 
 import com.example.demo.entities.RoleType;
 
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,8 +22,6 @@ public class RegisterRequest {
     private String password;
     private RoleType role;
     private String address;
-    private String photo;
     private String cin;
-	public String description;
 	
 }

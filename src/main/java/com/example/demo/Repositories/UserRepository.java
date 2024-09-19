@@ -36,8 +36,5 @@ public interface UserRepository extends JpaRepository<User,Integer>, PagingAndSo
        List<User> findAllByIsSubscribed(boolean b);
        
 
-       @Modifying
-       @Query("UPDATE User u SET u.description = :description WHERE u.email = :email")
-       int updateDescription(@Param("description") String description, @Param("email") String email);
-
+    
 }

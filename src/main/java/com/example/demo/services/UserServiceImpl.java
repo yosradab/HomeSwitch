@@ -40,11 +40,7 @@ public class UserServiceImpl implements IUserService {
         return ur.findById(id).orElse(null);
     }
    
-    @Override
-    @Transactional
-    public User attachUser(User user) {
-        return ur.findById(user.getId()).orElse(user);
-    }
+   
     @Override
     public User updateUser(User user) {
         System.out.print("Information(s) successfully updated");

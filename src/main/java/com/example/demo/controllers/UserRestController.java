@@ -165,6 +165,17 @@ public ResponseEntity<User> getUserById(@PathVariable("id") Integer id) {
         headers.setContentLength(user.getPic().length);
         return new ResponseEntity<>(user.getPic(), headers, HttpStatus.OK);
     }
+    @GetMapping("/get/{email}")
+    public ResponseEntity<byte[]> getUserPhoto(@PathVariable String email) {
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null || user.getPhotos() == null) {
+            return ResponseEntity.notFound().build();
+        }
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.IMAGE_JPEG);
+        headers.setContentLength(user.getPhotos().length);
+        return new ResponseEntity<>(user.getPhotos(), headers, HttpStatus.OK);
+    }
   
     @GetMapping("/email/{email}")
     public User getUserByEmail(@PathVariable String email) {
